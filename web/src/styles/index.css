@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------------------------------------
+   Design tokens — Runow visual language (dark, flat, neon-lime accent)
+   ------------------------------------------------------------------------------------------------ */
+@theme {
+  --color-base: #0e1117;
+  --color-sunken: #0a0d12;
+  --color-side: #11151b;
+  --color-surface: #151a21;
+  --color-raised: #1a1f27;
+  --color-raised-2: #20262f;
+  --color-hover: #262d37;
+  --color-edge: rgb(255 255 255 / 0.07);
+  --color-edge-2: rgb(255 255 255 / 0.12);
+  --color-edge-3: rgb(255 255 255 / 0.2);
+
+  --color-ink: #efefef;
+  --color-ink-2: #c7cbd1;
+  --color-ink-3: #8d949d;
+  --color-ink-4: #5d646e;
+
+  --color-lime: #ccff00;
+  --color-lime-2: #b9e800;
+  --color-lime-soft: rgb(204 255 0 / 0.1);
+  --color-lime-line: rgb(204 255 0 / 0.35);
+  --color-on-lime: #141800;
+
+  --color-ok: #3ddc97;
+  --color-ok-soft: rgb(61 220 151 / 0.12);
+  --color-warn: #ffb547;
+  --color-warn-soft: rgb(255 181 71 / 0.12);
+  --color-bad: #ff5a5f;
+  --color-bad-soft: rgb(255 90 95 / 0.12);
+  --color-info: #5ab8ff;
+  --color-info-soft: rgb(90 184 255 / 0.12);
+  --color-violet: #a78bfa;
+
+  /* Inter for Latin and digits, Noto Sans SC (bundled, real 400/500/600 weights) for Chinese.
+     System YaHei only has regular and bold, which makes every heading look heavy. */
+  --font-sans: "Inter Variable", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 26px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --shadow-pop: 0 18px 50px -12px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -16px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 0 0 1px rgb(204 255 0 / 0.45), 0 0 24px -4px rgb(204 255 0 / 0.35);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-breathe: breathe 1.8s var(--ease-in-out) infinite;
+  --animate-spin-slow: spin 2.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop-out {
+  from { opacity: 1; }
+  to { opacity: 0; transform: scale(0.98); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --sidebar-w: 232px;
+  }
+  html, body, #root { height: 100%; }
+  body {
+    background: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    overflow: hidden;
+  }
+  ::selection { background: rgb(204 255 0 / 0.28); color: #fff; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.14) transparent; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.12); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background-color: rgb(255 255 255 / 0.22); }
+  *::-webkit-scrollbar-track { background: transparent; }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; border-radius: 6px; }
+  button, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, textarea, select, button { font: inherit; color: inherit; }
+  video { background: #000; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------ */
+@layer components {
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; }
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+  }
+  .panel-title { font-size: 13px; font-weight: 600; color: var(--color-ink-2); letter-spacing: 0.01em; }
+  .hairline { border-color: var(--color-edge); }
+  .field {
+    background: var(--color-sunken);
+    border: 1px solid var(--color-edge-2);
+    border-radius: 10px;   /* same as buttons, so a field next to a button lines up */
+    transition: border-color .15s var(--ease-out), box-shadow .15s var(--ease-out);
+  }
+  .field:focus-within { border-color: var(--color-lime-line); box-shadow: 0 0 0 3px rgb(204 255 0 / 0.08); }
+  .shimmer-bar {
+    background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.35) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.04) 0%, rgb(255 255 255 / 0.09) 50%, rgb(255 255 255 / 0.04) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: var(--radius-sm);
+  }
+  .kbd {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 5px;
+    font-size: 11px; font-family: var(--font-sans); color: var(--color-ink-3);
+    background: var(--color-raised); border: 1px solid var(--color-edge-2); border-bottom-width: 2px; border-radius: 5px;
+  }
+  .grid-dots {
+    background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .glow-lime { box-shadow: var(--shadow-glow); }
+  .text-gradient {
+    background: linear-gradient(92deg, #ffffff 0%, #e8ffb0 60%, #ccff00 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .scroll-fade-b { mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+}
+
+/* sonner toasts in the house style */
+[data-sonner-toaster] { --border-radius: 14px; font-family: var(--font-sans); }
+[data-sonner-toast][data-styled="true"] {
+  background: var(--color-raised-2) !important;
+  border: 1px solid var(--color-edge-2) !important;
+  color: var(--color-ink) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+[data-sonner-toast] [data-description] { color: var(--color-ink-3) !important; }
+
+/* CodeMirror prompt editor sizing */
+.h3-editor .cm-editor { max-height: var(--cm-max); }
+.h3-editor .cm-content { min-height: var(--cm-min); }
+.h3-editor .cm-scroller { scrollbar-gutter: stable; }
+
+/* uPlot dark tweaks */
+.uplot, .uplot * { font-family: var(--font-sans) !important; }
+.u-legend { display: none; }
